@@ -39,6 +39,18 @@ window.NVA_BOARD = {
   ],
   "news": [
     {
+      "date": "2026.12",
+      "kind": "Announcement",
+      "headline": "Paper accepted — \"TMAL: Topology-preserving multi-offset affinity learning for curvilinear structure segmentation\" (WACV 2027)",
+      "href": "Publications.dc.html"
+    },
+    {
+      "date": "2026.12",
+      "kind": "Announcement",
+      "headline": "Paper accepted — \"MIGS: Moving-image-guided synthesis for robust multi-sequence MRI alignment under acquisition mismatch and image corruptions\" (AAAI 2027)",
+      "href": "Publications.dc.html"
+    },
+    {
       "date": "2026.10",
       "kind": "Announcement",
       "headline": "Our group is joining CloSer, a Horizon Europe project coordinated by Tampere University (participant)",

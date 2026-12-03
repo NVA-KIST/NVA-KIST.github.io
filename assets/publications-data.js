@@ -1,5 +1,24 @@
 window.NVA_PUBLICATIONS = [
   {
+    year: 2027, tags: ['conference', 'publication', 'international'], authorIds: ['ryu'],
+    title: 'TMAL: Topology-preserving multi-offset affinity learning for curvilinear structure segmentation',
+    authorList: ['Suho Han', 'Soungsill Park', 'Kanghyun Ryu', 'Yoseob Han'],
+    coFirst: ['Suho Han', 'Soungsill Park'],
+    corresponding: ['Kanghyun Ryu', 'Yoseob Han'],
+    venue: 'in Proc. IEEE/CVF WACV, 2027 (Accepted)',
+    status: 'Accepted',
+    index: '정보과학회 A급 학회'
+  },
+  {
+    year: 2027, tags: ['conference', 'publication', 'international'], authorIds: ['ryu'],
+    title: 'MIGS: Moving-image-guided synthesis for robust multi-sequence MRI alignment under acquisition mismatch and image corruptions',
+    authorList: ['Daniel Kim', 'Yoonseok Choi', 'Dong-Hyun Kim', 'Kanghyun Ryu'],
+    corresponding: ['Dong-Hyun Kim', 'Kanghyun Ryu'],
+    venue: 'in Proc. AAAI, 2027 (Accepted)',
+    status: 'Accepted',
+    index: '정보과학회 S급 학회'
+  },
+  {
     year: 2026, month: 9, tags: ['conference', 'publication', 'international'], authorIds: ['yongjun', 'ryu'],
     title: 'Improved vascular segmentation via binary flow matching with straight-path regularization',
     doi: '10.1007/978-3-032-38082-1_22',
