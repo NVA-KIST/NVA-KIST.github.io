@@ -1,6 +1,12 @@
 {
   "album": [
     {
+      "src": "assets/album/tomato-harvest-robot-2026-1.webp",
+      "src2": "assets/album/tomato-harvest-robot-2026-2.webp",
+      "caption": "Tomato-harvesting robot in the greenhouse",
+      "date": "2026.11"
+    },
+    {
       "src": "assets/album/kist-autumn-festival-2026.webp",
       "caption": "2026 KIST 추계체육대회 참여",
       "date": "2026.10"
@@ -41,13 +47,13 @@
     {
       "date": "2026.12",
       "kind": "Announcement",
-      "headline": "Paper accepted — \"TMAL: Topology-preserving multi-offset affinity learning for curvilinear structure segmentation\" (WACV 2027)",
+      "headline": "Paper accepted — \"MIGS: Moving-image-guided synthesis for robust multi-sequence MRI alignment under acquisition mismatch and image corruptions\" (AAAI 2027)",
       "href": "Publications.dc.html"
     },
     {
       "date": "2026.12",
       "kind": "Announcement",
-      "headline": "Paper accepted — \"MIGS: Moving-image-guided synthesis for robust multi-sequence MRI alignment under acquisition mismatch and image corruptions\" (AAAI 2027)",
+      "headline": "Paper accepted — \"TMAL: Topology-preserving multi-offset affinity learning for curvilinear structure segmentation\" (WACV 2027)",
       "href": "Publications.dc.html"
     },
     {
