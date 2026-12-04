@@ -232,17 +232,18 @@ img{max-width:100%}
 /* ==========================================================================
    Home — hero & sections
    ========================================================================== */
-/* Desktop: the campus photo runs edge to edge and the lab name sits on it.
+/* Desktop: lab name on the left, campus photo on the right at a size the
+   1500px source can fill sharply, even on high-density screens.
    Phones: photo on top, text below (see the 768px block). */
-.home-hero{position:relative;background:var(--bg)}
-.home-hero-img{display:block;width:100%;height:clamp(480px,80vh,840px);object-fit:cover;object-position:center 94%}
-.home-hero-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:160px max(var(--gutter),calc((100% - var(--w-wide))/2 + var(--gutter))) 52px;background:linear-gradient(90deg,rgba(1,4,9,.72) 0%,rgba(1,4,9,.42) 34%,rgba(1,4,9,0) 58%),linear-gradient(to top,rgba(1,4,9,.55) 0%,rgba(1,4,9,0) 34%);text-align:left}
-.hero-title{margin:0 0 var(--sp-2);color:#fff;font-size:clamp(2.5rem,5vw,3.75rem);font-weight:var(--fw-heavy);line-height:1.1;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.home-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--sp-8);align-items:center;max-width:var(--w-wide);margin:0 auto;padding:var(--sp-8) var(--gutter) var(--sp-6)}
+.home-hero-img{grid-column:2;grid-row:1;display:block;width:100%;max-width:680px;justify-self:end;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 70%;border-radius:4px}
+.home-hero-text{grid-column:1;grid-row:1;text-align:left}
+.hero-title{margin:0 0 var(--sp-4);color:#fff;font-size:clamp(2.75rem,5vw,4rem);font-weight:var(--fw-heavy);line-height:1.08;letter-spacing:-.02em}
 .hero-nva{letter-spacing:.01em}
-.hero-nva span:nth-child(2){color:#e03a3e!important}
+.hero-nva span:nth-child(2){color:#d6262c!important}
 .hero-lab{color:#fff;font-weight:var(--fw-bold);font-size:.9em}
-.hero-affil{max-width:27em;margin:0;color:rgba(255,255,255,.8);font-size:1.0625rem;line-height:1.7;text-shadow:0 1px 10px rgba(0,0,0,.4)}
-.hero-affil a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px}
+.hero-affil{max-width:28em;margin:0;color:var(--ink-subtle);font-size:1.0625rem;line-height:1.75}
+.hero-affil a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(223,225,238,.35);text-underline-offset:3px}
 .hero-affil a:hover{color:#fff;text-decoration-color:#fff}
 .hero-affil .at{margin:0 6px}
 
@@ -464,12 +465,11 @@ img{max-width:100%}
 
 @media (max-width:768px){
   :root{--gutter:20px;--header-h:64px;--fs-h2:1.5rem}
-  .home-hero-img{height:auto;aspect-ratio:4/3;object-position:center}
-  .home-hero-text{position:static;padding:var(--sp-6) var(--gutter) var(--sp-2);background:none;text-align:center}
-  .hero-title{font-size:2.5rem;text-shadow:none}
-  .hero-nva span:nth-child(2){color:#c4121f!important}
-  .hero-affil{max-width:none;color:var(--ink-subtle);font-size:var(--fs-base);text-shadow:none}
-  .hero-affil a{color:var(--ink);text-decoration-color:rgba(223,225,238,.3)}
+  .home-hero{grid-template-columns:1fr;gap:var(--sp-5);padding:var(--sp-5) var(--gutter) var(--sp-2)}
+  .home-hero-img{grid-column:1;grid-row:1;max-width:none;object-position:center}
+  .home-hero-text{grid-column:1;grid-row:2;text-align:center}
+  .hero-title{font-size:2.5rem}
+  .hero-affil{max-width:none;font-size:var(--fs-base)}
   #about{padding-top:var(--sp-7)!important}
   .home-section[style]{padding-bottom:var(--sp-8)!important}
   .page-header{padding:var(--sp-7) var(--gutter) var(--sp-6)}
