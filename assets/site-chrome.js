@@ -1,5 +1,5 @@
 /* Site chrome behaviour: the mobile navigation drawer and the home-page
- * hero animation.
+ * hero viewer.
  *
  * Listeners are delegated from `document` rather than bound to nodes, and the
  * hero canvas is looked up on every frame, because the DC runtime re-renders
@@ -59,103 +59,125 @@
   if (mq.addEventListener) mq.addEventListener('change', onChange);
   else if (mq.addListener) mq.addListener(onChange);
 
-  /* -------------------------------------------------------- hero canvas -- */
-  // Circuit-like traces run in from the edges and end in a pulsing node in
-  // one of the three logo colours. Ported from nva-lab-web's HeroCanvas.
+  /* ------------------------------------------------------- hero viewer -- */
+  // A real frame from the lab's tomato-harvesting robot, with a Sobel edge
+  // map computed here in the browser. A scan line sweeps across the frame:
+  // behind it the edges, ahead of it the photo. Edge direction picks the
+  // colour, cycling through the logo's N blue, V red and A gold.
+  var SRC = 'assets/hero-robot.webp';
+  var PERIOD = 11000;            // ms for one full sweep there and back
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var neon = ['#ff5a5f', '#5b8cff', '#f2c05e'];
-  var canvas = null, ctx = null, width = 0, height = 0, paths = [], frame = 0;
+  var palette = [[91, 140, 255], [255, 90, 95], [242, 192, 94]];
+  var photo = null, edges = null, srcW = 0, srcH = 0;
+  var canvas = null, ctx = null, cw = 0, ch = 0, visible = true, t0 = 0;
 
-  function buildPath() {
-    var edge = Math.floor(Math.random() * 4), x = 0, y = 0;
-    if (edge === 0) { x = 0; y = Math.random() * height; }
-    else if (edge === 1) { x = width; y = Math.random() * height; }
-    else if (edge === 2) { x = Math.random() * width; y = 0; }
-    else { x = Math.random() * width; y = height; }
-    var cx = width / 2 + (Math.random() - 0.5) * width * 0.5;
-    var cy = height / 2 + (Math.random() - 0.5) * height * 0.5;
-    var pts = [{ x: x, y: y },
-      { x: edge < 2 ? cx : x, y: edge >= 2 ? cy : y },
-      { x: cx, y: cy }];
-    var len = 0;
-    for (var i = 1; i < pts.length; i++) len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
-    return {
-      points: pts, len: len, offset: Math.random() * len,
-      speed: 0.05 + Math.random() * 0.06,
-      color: neon[Math.floor(Math.random() * neon.length)],
-      phase: Math.random() * Math.PI * 2
-    };
+  function hue(t) {               // t in [0,1): cyclic blend of the palette
+    var f = t * 3, i = Math.floor(f) % 3, k = f - Math.floor(f);
+    var a = palette[i], b = palette[(i + 1) % 3];
+    return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
   }
 
-  function resize() {
-    if (!canvas || !canvas.parentElement) return;
-    var rect = canvas.parentElement.getBoundingClientRect();
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = rect.width; height = rect.height;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var count = Math.max(8, Math.round((width * height) / 90000));
-    paths = [];
-    for (var i = 0; i < count; i++) paths.push(buildPath());
-  }
-
-  function stroke(pts) {
-    ctx.beginPath();
-    ctx.moveTo(pts[0].x, pts[0].y);
-    for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-    ctx.stroke();
-  }
-
-  function draw(animate) {
-    ctx.clearRect(0, 0, width, height);
-    for (var i = 0; i < paths.length; i++) {
-      var p = paths[i];
-      ctx.setLineDash([]);
-      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
-      ctx.lineWidth = 1;
-      stroke(p.points);
-
-      if (animate) {
-        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
-        ctx.lineWidth = 1.3;
-        ctx.setLineDash([26, Math.max(1, p.len - 26)]);
-        p.offset -= p.speed * 4;
-        if (p.offset < -p.len) p.offset += p.len;
-        ctx.lineDashOffset = p.offset;
-        stroke(p.points);
-        ctx.setLineDash([]);
-      }
-
-      var end = p.points[p.points.length - 1];
-      var pulse = animate ? 0.55 + 0.45 * Math.sin(frame * 0.03 + p.phase) : 0.8;
-      ctx.save();
-      ctx.shadowColor = p.color;
-      ctx.shadowBlur = 14;
-      ctx.fillStyle = p.color;
-      ctx.globalAlpha = 0.75 * pulse + 0.15;
-      ctx.beginPath();
-      ctx.arc(end.x, end.y, 3 + pulse * 1.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+  function buildEdges(img) {
+    srcW = img.naturalWidth; srcH = img.naturalHeight;
+    photo = document.createElement('canvas');
+    photo.width = srcW; photo.height = srcH;
+    var pc = photo.getContext('2d');
+    pc.drawImage(img, 0, 0);
+    var px = pc.getImageData(0, 0, srcW, srcH).data;
+    var n = srcW * srcH, g = new Float32Array(n), b = new Float32Array(n);
+    for (var i = 0, j = 0; i < n; i++, j += 4) g[i] = 0.299 * px[j] + 0.587 * px[j + 1] + 0.114 * px[j + 2];
+    // 3x3 Gaussian first, so leaf texture does not drown the structure.
+    for (var y = 1; y < srcH - 1; y++) for (var x = 1; x < srcW - 1; x++) {
+      var o = y * srcW + x;
+      b[o] = (4 * g[o] + 2 * (g[o - 1] + g[o + 1] + g[o - srcW] + g[o + srcW]) +
+        g[o - srcW - 1] + g[o - srcW + 1] + g[o + srcW - 1] + g[o + srcW + 1]) / 16;
     }
-    frame += 1;
+    var mag = new Float32Array(n), ang = new Float32Array(n), sorted = [];
+    for (y = 1; y < srcH - 1; y++) for (x = 1; x < srcW - 1; x++) {
+      o = y * srcW + x;
+      var gx = b[o - srcW + 1] + 2 * b[o + 1] + b[o + srcW + 1] - b[o - srcW - 1] - 2 * b[o - 1] - b[o + srcW - 1];
+      var gy = b[o + srcW - 1] + 2 * b[o + srcW] + b[o + srcW + 1] - b[o - srcW - 1] - 2 * b[o - srcW] - b[o - srcW + 1];
+      mag[o] = Math.sqrt(gx * gx + gy * gy);
+      var th = Math.atan2(gy, gx); if (th < 0) th += Math.PI;
+      ang[o] = th / Math.PI;
+      if ((o & 15) === 0) sorted.push(mag[o]);
+    }
+    sorted.sort(function (p, q) { return p - q; });
+    var lo = sorted[Math.floor(sorted.length * 0.72)], hi = sorted[Math.floor(sorted.length * 0.985)];
+    edges = document.createElement('canvas');
+    edges.width = srcW; edges.height = srcH;
+    var ec = edges.getContext('2d'), out = ec.createImageData(srcW, srcH), d = out.data;
+    for (i = 0, j = 0; i < n; i++, j += 4) {
+      var v = (mag[i] - lo) / (hi - lo); v = v < 0 ? 0 : v > 1 ? 1 : Math.pow(v, 0.8);
+      var c = hue(ang[i]);
+      d[j] = 4 + c[0] * v; d[j + 1] = 6 + c[1] * v; d[j + 2] = 12 + c[2] * v; d[j + 3] = 255;
+    }
+    ec.putImageData(out, 0, 0);
   }
 
-  function tick() {
-    var el = document.querySelector('.hero-canvas');
+  function resizeViewer() {
+    if (!canvas) return;
+    var r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.max(1, Math.round(r.width * dpr)); ch = Math.max(1, Math.round(r.height * dpr));
+    canvas.width = cw; canvas.height = ch;
+  }
+
+  function cover() {               // source rect that fills the canvas, like object-fit:cover
+    var s = Math.max(cw / srcW, ch / srcH), w = cw / s, h = ch / s;
+    return [(srcW - w) / 2, (srcH - h) / 2, w, h];
+  }
+
+  function render(now) {
+    var c = cover(), split;
+    if (reduceMotion) split = 0.5;
+    else {
+      var ph = ((now - t0) % PERIOD) / PERIOD;
+      split = 0.06 + 0.88 * (0.5 - 0.5 * Math.cos(ph * 2 * Math.PI));
+    }
+    var sx = Math.round(split * cw);
+    ctx.drawImage(photo, c[0], c[1], c[2], c[3], 0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(1,4,9,.18)';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, sx, ch); ctx.clip();
+    ctx.drawImage(edges, c[0], c[1], c[2], c[3], 0, 0, cw, ch);
+    ctx.restore();
+    var glow = ctx.createLinearGradient(sx - 60, 0, sx, 0);
+    glow.addColorStop(0, 'rgba(91,140,255,0)');
+    glow.addColorStop(1, 'rgba(91,140,255,.22)');
+    ctx.fillStyle = glow; ctx.fillRect(sx - 60, 0, 60, ch);
+    ctx.fillStyle = 'rgba(255,255,255,.9)';
+    ctx.fillRect(sx - 1, 0, 2, ch);
+  }
+
+  function tick(now) {
+    var el = document.querySelector('.hero-vision-canvas');
     if (el !== canvas) {
       canvas = el;
       ctx = canvas ? canvas.getContext('2d') : null;
-      if (ctx) resize();
+      if (ctx) {
+        resizeViewer();
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(canvas);
+        }
+      }
     }
-    if (ctx && !document.hidden) draw(!reduceMotion);
-    if (!reduceMotion || !ctx) requestAnimationFrame(tick);
+    if (ctx && edges && visible && !document.hidden) render(now || 0);
+    if (!reduceMotion) requestAnimationFrame(tick);
   }
 
-  // Only the home page has a hero; every other page skips the loop.
-  function start() { if (document.querySelector('.hero-canvas')) tick(); }
-  window.addEventListener('resize', function () { if (ctx) resize(); });
+  function start() {
+    if (!document.querySelector('.hero-vision-canvas')) return;
+    var img = new Image();
+    img.decoding = 'async';
+    img.onload = function () {
+      try { buildEdges(img); } catch (err) { return; }   // the CSS photo stays as a fallback
+      t0 = performance.now() - PERIOD * 0.06;
+      requestAnimationFrame(tick);
+    };
+    img.src = SRC;
+  }
+  window.addEventListener('resize', function () { if (ctx) { resizeViewer(); if (reduceMotion && edges) render(0); } });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
