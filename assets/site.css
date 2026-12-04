@@ -228,17 +228,19 @@ img{max-width:100%}
 /* ==========================================================================
    Home — hero & sections
    ========================================================================== */
-.home-hero-wrap{max-width:var(--w-wide);margin:0 auto;padding:var(--sp-6) var(--gutter) 0}
-.hero-banner{overflow:hidden;border-radius:4px;aspect-ratio:1684/454;background:var(--surface)}
-.hero-banner img{width:100%;height:100%;object-fit:cover;display:block}
-.home-hero-text{max-width:var(--w-wide);margin:0 auto;padding:var(--sp-7) var(--gutter) var(--sp-4);text-align:center}
-.hero-title{margin:0 0 var(--sp-3);color:#fff;font-size:clamp(2.25rem,5vw,3rem);font-weight:var(--fw-heavy);line-height:1.15;letter-spacing:-.02em}
+/* Desktop: the campus photo runs edge to edge and the lab name sits on it.
+   Phones: photo on top, text below (see the 768px block). */
+.home-hero{position:relative;background:var(--bg)}
+.home-hero-img{display:block;width:100%;height:clamp(440px,66vh,720px);object-fit:cover;object-position:center 58%}
+.home-hero-text{position:absolute;left:0;right:0;bottom:0;padding:160px max(var(--gutter),calc((100% - var(--w-wide))/2 + var(--gutter))) 52px;background:linear-gradient(to top,rgba(1,4,9,.9) 0%,rgba(1,4,9,.62) 42%,rgba(1,4,9,0) 100%);text-align:left}
+.hero-title{margin:0 0 var(--sp-2);color:#fff;font-size:clamp(2.5rem,5vw,3.75rem);font-weight:var(--fw-heavy);line-height:1.1;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .hero-nva{letter-spacing:.01em}
-.hero-lab{color:var(--ink-muted);font-weight:var(--fw-bold);font-size:.9em}
-.hero-affil{margin:0;color:var(--ink-subtle);font-size:var(--fs-base);line-height:1.7}
-.hero-affil a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(223,225,238,.3);text-underline-offset:3px}
+.hero-nva span:nth-child(2){color:#e03a3e!important}
+.hero-lab{color:#fff;font-weight:var(--fw-bold);font-size:.9em}
+.hero-affil{margin:0;color:rgba(255,255,255,.8);font-size:1.0625rem;line-height:1.7;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.hero-affil a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px}
 .hero-affil a:hover{color:#fff;text-decoration-color:#fff}
-.hero-affil .at{margin:0 6px;color:var(--ink-subtle)}
+.hero-affil .at{margin:0 6px}
 
 .home-section{max-width:var(--w-wide);margin:0 auto;width:100%;padding-left:var(--gutter);padding-right:var(--gutter)}
 .home-section .section-title{margin-bottom:36px!important}
@@ -386,11 +388,30 @@ img{max-width:100%}
 }
 
 /* ==========================================================================
-   Responsive
-   1100px: nav collapses into a slide-in drawer.  900px: tablet layout.
-   640px: phone.
+   Wide screens only — layouts that make no sense on a phone
    ========================================================================== */
-@media (max-width:1100px){
+@media (min-width:1025px){
+  /* Publications: years in their own column, papers beside them. */
+  .site-main:has(> .pub-year){display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:56px;max-width:var(--w-main)}
+  .site-main:has(> .pub-year)>*{grid-column:1/-1}
+  .site-main:has(> .pub-year)>.pub-year{grid-column:1;margin:56px 0 0;padding-top:24px;border-top:1px solid var(--border);font-size:1.75rem;line-height:1.2}
+  .site-main:has(> .pub-year)>.pub-item{grid-column:2;max-width:none}
+  .site-main:has(> .pub-year)>.pub-year+.pub-item{margin-top:56px}
+  .site-main:has(> .pub-year)>.pub-count+.pub-year,.site-main:has(> .pub-year)>.pub-count+.pub-year+.pub-item{margin-top:0}
+  /* Research: overview cards two across. */
+  .research-stack{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);align-items:start}
+}
+
+/* ==========================================================================
+   Responsive
+   1180px: compact nav.  860px: nav collapses into a slide-in drawer.
+   768px: phone layout.  640px: small phone.
+   ========================================================================== */
+@media (max-width:1180px){
+  .site-nav{gap:22px;font-size:.94rem}
+}
+
+@media (max-width:860px){
   .site-header-bar{justify-content:flex-start;gap:var(--sp-4)}
   .nav-toggle{display:inline-flex;flex-direction:column}
 
@@ -439,9 +460,12 @@ img{max-width:100%}
 
 @media (max-width:768px){
   :root{--gutter:20px;--header-h:64px;--fs-h2:1.5rem}
-  .home-hero-wrap{padding-top:var(--sp-4)}
-  .hero-banner{aspect-ratio:16/9}
-  .home-hero-text{padding:var(--sp-6) var(--gutter) var(--sp-3)}
+  .home-hero-img{height:auto;aspect-ratio:4/3;object-position:100% 60%}
+  .home-hero-text{position:static;padding:var(--sp-6) var(--gutter) var(--sp-2);background:none;text-align:center}
+  .hero-title{font-size:2.5rem;text-shadow:none}
+  .hero-nva span:nth-child(2){color:#c4121f!important}
+  .hero-affil{color:var(--ink-subtle);font-size:var(--fs-base);text-shadow:none}
+  .hero-affil a{color:var(--ink);text-decoration-color:rgba(223,225,238,.3)}
   #about{padding-top:var(--sp-7)!important}
   .home-section[style]{padding-bottom:var(--sp-8)!important}
   .page-header{padding:var(--sp-7) var(--gutter) var(--sp-6)}
@@ -465,7 +489,6 @@ img{max-width:100%}
 }
 
 @media (max-width:640px){
-  .hero-banner{aspect-ratio:4/3}
   .research-grid{grid-template-columns:1fr}
   .research-card{min-height:0;padding:24px 20px}
   .album-grid,.collab-grid{grid-template-columns:1fr}

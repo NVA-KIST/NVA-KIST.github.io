@@ -8,7 +8,7 @@
   'use strict';
 
   /* ---------------------------------------------------------------- nav -- */
-  var BREAKPOINT = '(max-width:1100px)';
+  var BREAKPOINT = '(max-width:860px)';
 
   function nav() { return document.getElementById('site-nav'); }
   function toggle() { return document.querySelector('.nav-toggle'); }
