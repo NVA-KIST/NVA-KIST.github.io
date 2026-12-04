@@ -158,6 +158,10 @@ img{max-width:100%}
 .contact-ust{margin:4px 0 0}
 .contact-ust img{display:block;width:100%;height:auto;padding:18px 18px 0;box-sizing:border-box;background:linear-gradient(180deg,#f4f6fa,#e6eaf2);border-radius:4px}
 .contact-ust figcaption{margin-top:10px;color:var(--ink-subtle);font-size:var(--fs-sm);line-height:1.6;word-break:keep-all}
+.life-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-5) var(--sp-4);max-width:920px;margin-top:var(--sp-6)}
+.life-photo{margin:0}
+.life-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px;background:var(--surface)}
+.life-photo figcaption{margin-top:8px;color:var(--ink-subtle);font-size:var(--fs-xs);line-height:1.5;word-break:keep-all}
 .contact-section{margin-top:var(--sp-7);padding-top:var(--sp-6);border-top:1px solid var(--border)}
 .contact-photo{margin:var(--sp-7) 0 0;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
 .contact-photo img{width:100%;height:auto;display:block}
@@ -233,7 +237,7 @@ img{max-width:100%}
    Home — hero & sections
    ========================================================================== */
 /* Hero collage: the KIST campus photo plus two smaller photos (KIST
-   robotics research, UST), with the lab name underneath. Desktop puts the
+   campus from above, UST), with the lab name underneath. Desktop puts the
    small photos in a column on the right; phones put them in a row under
    the main photo. Every tile stays at or below the source resolution, so
    nothing is stretched. */
@@ -241,7 +245,7 @@ img{max-width:100%}
 .hero-main{display:contents}
 .home-hero-img,.hero-tile{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:4px}
 .home-hero-img{grid-area:img;height:clamp(320px,34vw,460px);object-position:center 90%}
-.hero-tile--a{grid-area:a;object-position:center 30%}
+.hero-tile--a{grid-area:a;object-position:center 75%}
 .hero-tile--b{grid-area:b;object-position:center 100%}
 .home-hero-text{grid-area:text;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;padding-top:var(--sp-5)}
 .hero-title{margin:0;color:#fff;font-size:clamp(2.4rem,4vw,3.25rem);font-weight:var(--fw-heavy);line-height:1.1;letter-spacing:-.02em}
@@ -488,6 +492,7 @@ img{max-width:100%}
   .director-photo{max-width:280px;margin-left:auto;margin-right:auto}
   .album-grid{grid-template-columns:repeat(2,1fr);gap:var(--sp-4)}
   .collab-grid{grid-template-columns:repeat(2,1fr)}
+  .life-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .research-stack{gap:var(--sp-5)}
   .board-card{padding:var(--sp-5)}
   .board-card-body-wrap{padding:var(--sp-5)}
