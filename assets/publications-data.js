@@ -21,6 +21,7 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2026, month: 9, tags: ['conference', 'publication', 'international'], authorIds: ['yongjun', 'ryu'],
     title: 'Improved vascular segmentation via binary flow matching with straight-path regularization',
+    figure: 'assets/pubs/flow-matching.webp',
     doi: '10.1007/978-3-032-38082-1_22',
     authorList: ['Yongjun Kim', 'Kyong Hwan Jin', 'Yoseob Han', 'Kanghyun Ryu'],
     venue: 'in Proc. MICCAI, Lecture Notes in Computer Science, pp. 232–242, Sep. 2026',
@@ -47,6 +48,7 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2026, month: 9, tags: ['journal', 'publication', 'international'], authorIds: ['yongjun', 'ryu'],
     title: 'Anatomy-guided deep learning for visceral fat segmentation in positron emission tomography–computed tomography',
+    figure: 'assets/pubs/visceral-fat.webp',
     doi: '10.1016/j.engappai.2026.115286',
     authorList: ['Sejin Ha', 'Yongjun Kim', 'Chanmin Joung', 'Kisoo Pahk', 'Kanghyun Ryu'],
     corresponding: ['Kisoo Pahk', 'Kanghyun Ryu'],
@@ -64,6 +66,7 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2026, tags: ['conference', 'publication', 'international'], authorIds: ['seoa', 'ryu'],
     title: 'Context-aware 3D vessel segmentation with anatomical guidance',
+    figure: 'assets/research/approach/anatomy-coronary.webp',
     doi: '10.1109/icassp55912.2026.11465038',
     authorList: ['Seo A Kim', 'Yoseob Han', 'Kanghyun Ryu'],
     corresponding: ['Yoseob Han', 'Kanghyun Ryu'],
@@ -80,6 +83,7 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2026, month: 7, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
     title: 'Cross-modality image registration via generating aligned image using a reference-augmented framework',
+    figure: 'assets/research/approach/reference-results.webp',
     doi: '10.1109/JBHI.2025.3642431',
     authorList: ['Daniel Kim', 'Abdullah Shazly', 'Mohammed A. Al-masni', 'Dong-Hyun Kim', 'Kanghyun Ryu'],
     corresponding: ['Mohammed A. Al-masni', 'Dong-Hyun Kim', 'Kanghyun Ryu'],
@@ -89,6 +93,7 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2025, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
     title: 'Learning robust brain tumor segmentation under label corruption and data scarcity',
+    figure: 'assets/research/approach/label-robust-seg.webp',
     doi: '10.1016/j.engappai.2025.112322',
     authorList: ['Abdulkhalek Al-Fakih', 'Abbas Mohamed Rezk', 'Abdullah Shazly', 'Kanghyun Ryu', 'Mohammed A. Al-masni'],
     corresponding: ['Kanghyun Ryu', 'Mohammed A. Al-masni'],
@@ -105,6 +110,7 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2025, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
     title: 'Meta-learning guidance for robust medical image synthesis: Addressing real-world misalignment and corruptions',
+    figure: 'assets/research/approach/clean-pair-synthesis.webp',
     doi: '10.1016/j.compmedimag.2025.102506',
     authorList: ['Jaehun Lee', 'Daniel Kim', 'Taehun Kim', 'Mohammed A. Al-masni', 'Yoseob Han', 'Dong-Hyun Kim', 'Kanghyun Ryu'],
     venue: 'Computerized Medical Imaging and Graphics, vol. 121, pp. 102506, Apr. 2025',
@@ -113,6 +119,7 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2025, month: 2, tags: ['conference', 'publication', 'international'], authorIds: ['ryu'],
     title: 'Improving pelvic MR–CT image alignment with self-supervised reference-augmented pseudo-CT generation framework',
+    figure: 'assets/research/approach/reference-framework.webp',
     doi: '10.1109/wacv61041.2025.00044',
     authorList: ['Daniel Kim', 'Mohammed A. Al-masni', 'Jaehun Lee', 'Dong-Hyun Kim', 'Kanghyun Ryu'],
     corresponding: ['Dong-Hyun Kim', 'Kanghyun Ryu'],
@@ -130,6 +137,7 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2024, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
     title: 'MRI retrospective respiratory gating and cardiac sensing by CW Doppler radar: A feasibility study',
+    figure: 'assets/pubs/radar-sensing.webp',
     doi: '10.1109/TBME.2024.3440317',
     authorList: ['Wonje Lee', 'Kanghyun Ryu', 'Zhitao Li', 'Julio Oscanoa', 'Yuxin Wu', 'Fraser Robb', 'Shreyas Vasanawala', 'John Pauly', 'Greig Scott'],
     venue: 'IEEE Transactions on Biomedical Engineering, vol. 72, no. 1, pp. 112–122, Jan. 2025'
@@ -190,6 +198,7 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2022, month: 4, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
     title: 'Improving high-frequency image features of deep-learning reconstruction via k-space refinement with a null-space kernel',
+    figure: 'assets/pubs/mri-noncartesian.webp',
     doi: '10.1002/mrm.29261',
     authorList: ['Kanghyun Ryu', 'Cagan Alkan', 'Shreyas S. Vasanawala'],
     venue: 'Magnetic Resonance in Medicine, vol. 88, no. 3, pp. 1263–1272, Sep. 2022'

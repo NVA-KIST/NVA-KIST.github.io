@@ -103,33 +103,49 @@
     </div>
 
     <section class="approach-block">
+      <div class="approach-text">
       <h3 class="approach-title">Reference-image guidance</h3>
       <p class="text-body">Using misaligned CTs as reference guidance, the network learns to synthesize CTs that are both aligned and realistic: it first draws a sketch, then refines it. The result is a sharp, well-aligned synthetic CT with accurate intensity and no hallucination.</p>
+      <ul class="approach-pubs"><li>WACV 2025 (Oral)</li><li>IEEE Journal of Biomedical and Health Informatics 2026</li><li>Scientific Reports 2026</li></ul>
+      </div>
+      <div class="approach-figs">
       <figure class="fig fig--light"><img src="assets/research/approach/reference-framework.webp" alt="Two-stage framework: initial generation, then local refinement with feature aggregation" width="1600" height="594" loading="lazy" decoding="async"><figcaption>Stage 1 draws the sketch; stage 2 refines it using the misaligned reference CT.</figcaption></figure>
       <figure class="fig fig--light"><img src="assets/research/approach/reference-results.webp" alt="Synthetic CT from the proposed method compared with SCGAN, UNIT and MUNIT" width="1600" height="660" loading="lazy" decoding="async"><figcaption>Compared methods show hallucination and wrong intensity; the proposed method does not.</figcaption></figure>
-      <ul class="approach-pubs"><li>WACV 2025 (Oral)</li><li>IEEE Journal of Biomedical and Health Informatics 2026</li><li>Scientific Reports 2026</li></ul>
+      </div>
     </section>
 
     <section class="approach-block">
+      <div class="approach-text">
       <h3 class="approach-title">Anatomical guidance</h3>
       <p class="text-body">By incorporating the spatial relationships of surrounding anatomical structures, our Anatomy-Guided Conditioning (AGC) enables anatomically consistent and precise segmentation. Adding AGC improves coronary artery segmentation from CTA across SegResNet, UNETR, nnFormer and CS²-Net, and it carries over to visceral fat, the carotid artery, mandible, thyroid and alveolar canal. On the mandible, for example, the Dice score rises from 0.84 to 0.92.</p>
+      <ul class="approach-pubs"><li>ICASSP 2026 (Oral)</li><li>Engineering Applications of Artificial Intelligence 2026</li></ul>
+      </div>
+      <div class="approach-figs">
       <figure class="fig fig--light"><img src="assets/research/approach/anatomy-framework.webp" alt="Surrounding heart structures embedded into a segmentation network through AGC" width="1600" height="519" loading="lazy" decoding="async"><figcaption>Surrounding structures are embedded into the network through AGC.</figcaption></figure>
       <figure class="fig fig--light"><img src="assets/research/approach/anatomy-coronary.webp" alt="Coronary artery segmentation with and without AGC for four networks" width="1435" height="610" loading="lazy" decoding="async"><figcaption>Coronary artery segmentation from CTA, with and without AGC.</figcaption></figure>
-      <ul class="approach-pubs"><li>ICASSP 2026 (Oral)</li><li>Engineering Applications of Artificial Intelligence 2026</li></ul>
+      </div>
     </section>
 
     <section class="approach-block">
+      <div class="approach-text">
       <h3 class="approach-title">Clean dataset-pair guidance</h3>
       <p class="text-body">By leveraging a small set of clean data as a meta-dataset, our framework achieves robust image synthesis, even under misalignment or dataset corruption.</p>
-      <figure class="fig fig--light"><img src="assets/research/approach/clean-pair-synthesis.webp" alt="Synthesized brain MR and pelvic CT compared with PGAN and REG-PGAN" width="1600" height="810" loading="lazy" decoding="async"><figcaption>Misalignment-robust synthesis of brain MR and pelvic CT.</figcaption></figure>
       <ul class="approach-pubs"><li>Computerized Medical Imaging and Graphics 2025</li></ul>
+      </div>
+      <div class="approach-figs">
+      <figure class="fig fig--light"><img src="assets/research/approach/clean-pair-synthesis.webp" alt="Synthesized brain MR and pelvic CT compared with PGAN and REG-PGAN" width="1600" height="810" loading="lazy" decoding="async"><figcaption>Misalignment-robust synthesis of brain MR and pelvic CT.</figcaption></figure>
+      </div>
     </section>
 
     <section class="approach-block">
+      <div class="approach-text">
       <h3 class="approach-title">Robust segmentation with imperfect data</h3>
       <p class="text-body">The same idea extends to segmentation: brain tumor segmentation that stays robust under label corruption and data scarcity, and adult-to-pediatric domain adaptation through coarse-to-fine meta-reweighting with dynamic retrieval.</p>
-      <figure class="fig fig--light"><img src="assets/research/approach/label-robust-seg.webp" alt="Training and prediction phases for robust tumor segmentation, with results on pediatric and African datasets" width="1600" height="728" loading="lazy" decoding="async"><figcaption>Brain tumor segmentation under label corruption and data scarcity.</figcaption></figure>
       <ul class="approach-pubs"><li>Engineering Applications of Artificial Intelligence 2025</li><li>MICCAI 2026</li></ul>
+      </div>
+      <div class="approach-figs">
+      <figure class="fig fig--light"><img src="assets/research/approach/label-robust-seg.webp" alt="Training and prediction phases for robust tumor segmentation, with results on pediatric and African datasets" width="1600" height="728" loading="lazy" decoding="async"><figcaption>Brain tumor segmentation under label corruption and data scarcity.</figcaption></figure>
+      </div>
     </section>
 
     <p class="approach-outlook">Human anatomy is consistent across individuals, a key advantage of medical imaging over natural vision. Its spatial relationships and pathologies have long been studied, which gives a strong foundation for reasoning.</p>

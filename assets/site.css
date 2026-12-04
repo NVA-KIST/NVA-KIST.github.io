@@ -136,7 +136,7 @@ img{max-width:100%}
 .page-header{max-width:var(--w-main);margin:0 auto;padding:var(--sp-8) var(--gutter) var(--sp-6)}
 .page-title{margin:0;color:#fff;font-size:clamp(2rem,6vw,var(--fs-xl));font-weight:var(--fw-heavy);line-height:1.1;letter-spacing:-.02em;overflow-wrap:break-word}
 .section-title{margin:0;color:var(--ink-strong);font-size:var(--fs-h2);font-weight:var(--fw-heavy);line-height:var(--lh-tight);letter-spacing:-.015em}
-.subsection-title{margin:0 0 var(--sp-4);color:var(--ink-strong);font-size:var(--fs-md);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.subsection-title{margin:0 0 var(--sp-4);color:var(--ink-strong);font-size:var(--fs-md);font-weight:var(--fw-bold);line-height:var(--lh-tight);word-break:keep-all}
 
 .site-main{padding:var(--sp-6) var(--gutter) var(--sp-9);max-width:var(--w-main);margin:0 auto;width:100%}
 .site-main--flush-top{padding-top:0}
@@ -214,6 +214,11 @@ img{max-width:100%}
 .pub-authors strong{color:var(--ink-strong)}
 .pub-venue{margin-top:2px;color:var(--ink-subtle);font-size:.95rem;line-height:var(--lh-snug)}
 .pub-meta{margin-top:6px;color:var(--ink-muted);font-size:var(--fs-sm);line-height:var(--lh-snug)}
+.pub-fig{display:block;margin:0 0 14px;max-width:420px}
+.pub-fig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;border-radius:3px;padding:6px;box-sizing:border-box}
+a.pub-fig:hover img{outline:1px solid var(--ink-muted)}
+.approach-text>.text-body{margin:0 0 var(--sp-4);color:var(--ink-muted);line-height:1.8;max-width:72ch}
+.approach-text .approach-pubs{margin-bottom:var(--sp-5)}
 .pub-doi{color:var(--link);font-size:.85rem;font-weight:var(--fw-medium)}
 .pub-doi:hover{color:var(--link-hover)}
 .pub-notes{color:var(--ink-subtle);font-size:var(--fs-sm);line-height:var(--lh-body);border-top-color:var(--border)!important}
@@ -415,6 +420,47 @@ img{max-width:100%}
   .site-main:has(> .pub-year)>.pub-count+.pub-year,.site-main:has(> .pub-year)>.pub-count+.pub-year+.pub-item{margin-top:0}
   /* Research: overview cards two across. */
   .research-stack{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);align-items:start}
+}
+
+/* Wide screens: each page gets a layout that uses the width. */
+@media (min-width:1280px){
+  :root{--w-main:1200px}
+}
+@media (min-width:1025px){
+  /* Publications: representative figure on the left of the entry. */
+  .pub-item:has(> .pub-fig){display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:28px;align-items:start}
+  .pub-item:has(> .pub-fig)>*{grid-column:2}
+  .pub-item>.pub-fig{grid-column:1;grid-row:1/span 8;margin:4px 0 0;max-width:none}
+  .pub-item>.pub-fig img{aspect-ratio:4/3}
+
+  /* Members: tall photo cards, four across; the director column holds
+     still while the CV scrolls past. */
+  .member-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
+  .member-card{flex-direction:column}
+  .member-photo{width:100%;aspect-ratio:4/5;flex:none}
+  .member-photo.empty{min-height:0}
+  .member-info{justify-content:flex-start;padding:16px 16px 18px}
+  .director-grid>:first-child{position:sticky;top:24px;align-self:start}
+  .collab-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+
+  /* Research: text on the left (holds still), figures on the right. */
+  .approach-block{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);column-gap:48px;align-items:start}
+  .approach-text{position:sticky;top:24px}
+  .approach-figs .fig:last-child{margin-bottom:0}
+  .research-approach .fig-pair{gap:var(--sp-6)}
+
+  /* FAQ & Contact: headings in a left column, text on the right. */
+  .contact-guide{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:48px}
+  .contact-guide>*{grid-column:1/-1}
+  .contact-guide>.subsection-title{grid-column:1;position:sticky;top:24px;align-self:start}
+  .contact-guide>.contact-guide-intro{grid-column:2}
+  .contact-section{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:48px}
+  .contact-section>*{grid-column:2}
+  .contact-section>.subsection-title{grid-column:1;grid-row:1/span 4;position:sticky;top:24px;align-self:start}
+  .contact-guide-intro{grid-template-columns:minmax(0,1fr) 300px}
+
+  /* Board: more photos per row. */
+  .album-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
 /* ==========================================================================
