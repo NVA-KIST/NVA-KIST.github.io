@@ -1,11 +1,19 @@
 <div class="site-header-bar">
-      <a href="Home.dc.html" class="site-brand">
-        <img src="assets/nva-logo.webp" alt="NVA Lab — Neural Vision Algorithm Lab at KIST" style="height:34px;width:auto;display:block">
-      </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
-      <nav class="site-nav" id="site-nav">
+      <a href="Home.dc.html" class="site-brand" aria-label="NVA Lab home">
+        <img src="assets/nva-logo-glow.webp" alt="NVA" width="93" height="28"><span class="site-brand-text">Lab</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <div class="nav-drawer-head"><img src="assets/nva-logo-glow.webp" alt="NVA Lab" width="80" height="24"><button class="nav-close" type="button" aria-label="메뉴 닫기"></button></div>
         <a href="__ABOUT__">About</a>
-        <a href="Members.dc.html">Members</a>
+        <div class="nav-group" onMouseEnter="{{ openMembers }}" onMouseLeave="{{ closeMembers }}">
+          <a href="Members.dc.html">Members</a>
+          <div style="{{ membersMenuStyle }}" class="nav-drop">
+            <a href="Members.dc.html#director">Director</a>
+            <a href="Members.dc.html#members">Members</a>
+            <a href="Members.dc.html#alumni">Alumni</a>
+          </div>
+        </div>
         <a href="Publications.dc.html">Publications</a>
         <a href="Research.dc.html">Research</a>
         <div class="nav-group" onMouseEnter="{{ openBoard }}" onMouseLeave="{{ closeBoard }}">
@@ -19,3 +27,5 @@
         <a href="Contact.dc.html">FAQ &amp; Contact</a>
       </nav>
     </div>
+    <div class="nav-overlay" aria-hidden="true"></div>
+    <div class="accent-rule"></div>
