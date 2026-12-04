@@ -232,17 +232,22 @@ img{max-width:100%}
 /* ==========================================================================
    Home — hero & sections
    ========================================================================== */
-/* Desktop: lab name on the left, campus photo on the right at a size the
-   1500px source can fill sharply, even on high-density screens.
-   Phones: photo on top, text below (see the 768px block). */
-.home-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--sp-8);align-items:center;max-width:var(--w-wide);margin:0 auto;padding:var(--sp-8) var(--gutter) var(--sp-6)}
-.home-hero-img{grid-column:2;grid-row:1;display:block;width:100%;max-width:680px;justify-self:end;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 70%;border-radius:4px}
-.home-hero-text{grid-column:1;grid-row:1;text-align:left}
-.hero-title{margin:0 0 var(--sp-4);color:#fff;font-size:clamp(2.75rem,5vw,4rem);font-weight:var(--fw-heavy);line-height:1.08;letter-spacing:-.02em}
+/* Hero collage: the KIST campus photo plus two smaller photos (KIST
+   robotics research, UST), with the lab name underneath. Desktop puts the
+   small photos in a column on the right; phones put them in a row under
+   the main photo. Every tile stays at or below the source resolution, so
+   nothing is stretched. */
+.home-hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"img a" "img b" "text text";column-gap:8px;row-gap:8px;max-width:var(--w-wide);margin:var(--sp-5) auto 0;padding:0 var(--gutter)}
+.hero-main{display:contents}
+.home-hero-img,.hero-tile{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:4px}
+.home-hero-img{grid-area:img;height:clamp(320px,34vw,460px);object-position:center 90%}
+.hero-tile--a{grid-area:a;object-position:center 30%}
+.hero-tile--b{grid-area:b;object-position:center 100%}
+.home-hero-text{grid-area:text;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;padding-top:var(--sp-5)}
+.hero-title{margin:0;color:#fff;font-size:clamp(2.4rem,4vw,3.25rem);font-weight:var(--fw-heavy);line-height:1.1;letter-spacing:-.02em}
 .hero-nva{letter-spacing:.01em}
-.hero-nva span:nth-child(2){color:#d6262c!important}
 .hero-lab{color:#fff;font-weight:var(--fw-bold);font-size:.9em}
-.hero-affil{max-width:28em;margin:0;color:var(--ink-subtle);font-size:1.0625rem;line-height:1.75}
+.hero-affil{margin:0;color:var(--ink-subtle);font-size:1rem;line-height:1.7;text-align:right}
 .hero-affil a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(223,225,238,.35);text-underline-offset:3px}
 .hero-affil a:hover{color:#fff;text-decoration-color:#fff}
 .hero-affil .at{margin:0 6px}
@@ -465,11 +470,12 @@ img{max-width:100%}
 
 @media (max-width:768px){
   :root{--gutter:20px;--header-h:64px;--fs-h2:1.5rem}
-  .home-hero{grid-template-columns:1fr;gap:var(--sp-5);padding:var(--sp-5) var(--gutter) var(--sp-2)}
-  .home-hero-img{grid-column:1;grid-row:1;max-width:none;object-position:center}
-  .home-hero-text{grid-column:1;grid-row:2;text-align:center}
+  .home-hero{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;grid-template-areas:"img img" "a b" "text text";margin-top:var(--sp-4)}
+  .home-hero-img{height:auto;aspect-ratio:16/10}
+  .hero-tile{aspect-ratio:16/10;height:auto}
+  .home-hero-text{flex-direction:column;align-items:center;gap:var(--sp-2);text-align:center}
   .hero-title{font-size:2.5rem}
-  .hero-affil{max-width:none;font-size:var(--fs-base)}
+  .hero-affil{text-align:center;font-size:var(--fs-base)}
   #about{padding-top:var(--sp-7)!important}
   .home-section[style]{padding-bottom:var(--sp-8)!important}
   .page-header{padding:var(--sp-7) var(--gutter) var(--sp-6)}
