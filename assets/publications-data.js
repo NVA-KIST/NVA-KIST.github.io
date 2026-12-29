@@ -11,17 +11,16 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2027, tags: ['conference', 'publication', 'international'], authorIds: ['ryu'],
     title: 'TMAL: Topology-preserving multi-offset affinity learning for curvilinear structure segmentation',
+    url: 'https://openaccess.thecvf.com/content/WACV2027/html/Han_TMAL_Topology-preserving_Multi-offset_Affinity_Learning_for_Curvilinear_Structure_Segmentation_WACV_2027_paper.html',
     authorList: ['Suho Han', 'Soungsill Park', 'Kanghyun Ryu', 'Yoseob Han'],
     coFirst: ['Suho Han', 'Soungsill Park'],
     corresponding: ['Kanghyun Ryu', 'Yoseob Han'],
-    venue: 'in Proc. IEEE/CVF WACV, 2027 (Accepted)',
-    status: 'Accepted',
+    venue: 'in Proc. IEEE/CVF WACV, pp. 10349–10357, Jan. 2027',
     index: '정보과학회 A급 학회'
   },
   {
     year: 2026, month: 9, tags: ['conference', 'publication', 'international'], authorIds: ['yongjun', 'ryu'],
     title: 'Improved vascular segmentation via binary flow matching with straight-path regularization',
-    figure: 'assets/pubs/flow-matching.webp',
     doi: '10.1007/978-3-032-38082-1_22',
     authorList: ['Yongjun Kim', 'Kyong Hwan Jin', 'Yoseob Han', 'Kanghyun Ryu'],
     venue: 'in Proc. MICCAI, Lecture Notes in Computer Science, pp. 232–242, Sep. 2026',
@@ -37,18 +36,16 @@ window.NVA_PUBLICATIONS = [
     index: '정보과학회 S급 학회'
   },
   {
-    year: 2026, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
+    year: 2026, month: 8, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
     title: 'Deformation-informed unsupervised reference-augmented synthesis for CT alignment from misaligned CBCT–CT pairs in head-and-neck radiotherapy',
     doi: '10.1038/s41598-026-66007-0',
     authorList: ['Abdullah Shazly', 'Daniel Kim', 'Abbas Mohamed Rezk', 'Abdulkhalek Al-Fakih', 'Dong-Hyun Kim', 'Tae-Seong Kim', 'Kanghyun Ryu', 'Mohammed A. Al-masni'],
     corresponding: ['Tae-Seong Kim', 'Kanghyun Ryu', 'Mohammed A. Al-masni'],
-    venue: 'Scientific Reports, 2026 (Accepted)',
-    status: 'Accepted'
+    venue: 'Scientific Reports, vol. 16, no. 1, pp. 37326, Aug. 2026'
   },
   {
     year: 2026, month: 9, tags: ['journal', 'publication', 'international'], authorIds: ['yongjun', 'ryu'],
     title: 'Anatomy-guided deep learning for visceral fat segmentation in positron emission tomography–computed tomography',
-    figure: 'assets/pubs/visceral-fat.webp',
     doi: '10.1016/j.engappai.2026.115286',
     authorList: ['Sejin Ha', 'Yongjun Kim', 'Chanmin Joung', 'Kisoo Pahk', 'Kanghyun Ryu'],
     corresponding: ['Kisoo Pahk', 'Kanghyun Ryu'],
@@ -56,21 +53,28 @@ window.NVA_PUBLICATIONS = [
     index: 'JCR Top 3.1%'
   },
   {
-    year: 2026, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
+    year: 2026, month: 4, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
     title: 'Joint torque estimation from daily living motion for passive sarcopenia monitoring in older adults',
     doi: '10.1186/s12984-026-01962-3',
     authorList: ['Jaebeom Jo', 'Kihyun Kim', 'Min-gu Kang', 'Kanghyun Ryu', 'Junhyoung Ha', 'Jiyeon Kang'],
-    venue: 'Journal of NeuroEngineering and Rehabilitation, vol. 23, no. 1, Apr. 2026',
+    venue: 'Journal of NeuroEngineering and Rehabilitation, vol. 23, no. 1, pp. 161, Apr. 2026',
     index: 'JCR Top 2.3%'
   },
   {
-    year: 2026, tags: ['conference', 'publication', 'international'], authorIds: ['seoa', 'ryu'],
+    year: 2026, month: 4, tags: ['conference', 'publication', 'international'], authorIds: ['ryu'],
+    title: 'Robust glioblastoma segmentation across multi-modal MRI: A study on BraTS 2025 Challenge, Task 5 (Sub-Saharan Africa)',
+    doi: '10.1007/978-3-032-16365-3_29',
+    authorList: ['Abbas Mohamed Rezk', 'Abdulkhalek Al-Fakih', 'Abdullah Shazly', 'Kanghyun Ryu', 'Mohammed A. Al-masni'],
+    corresponding: ['Kanghyun Ryu', 'Mohammed A. Al-masni'],
+    venue: 'MICCAI 2025 Challenge (BraTS-Lighthouse), Lecture Notes in Computer Science, pp. 318–327, Apr. 2026'
+  },
+  {
+    year: 2026, month: 5, tags: ['conference', 'publication', 'international'], authorIds: ['seoa', 'ryu'],
     title: 'Context-aware 3D vessel segmentation with anatomical guidance',
-    figure: 'assets/research/approach/anatomy-coronary.webp',
     doi: '10.1109/icassp55912.2026.11465038',
     authorList: ['Seo A Kim', 'Yoseob Han', 'Kanghyun Ryu'],
     corresponding: ['Yoseob Han', 'Kanghyun Ryu'],
-    venue: 'in Proc. IEEE ICASSP, pp. 6226–6230, 2026',
+    venue: 'in Proc. IEEE ICASSP, pp. 6226–6230, May 2026',
     index: '정보과학회 A급 학회'
   },
   {
@@ -83,7 +87,6 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2026, month: 7, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
     title: 'Cross-modality image registration via generating aligned image using a reference-augmented framework',
-    figure: 'assets/research/approach/reference-results.webp',
     doi: '10.1109/JBHI.2025.3642431',
     authorList: ['Daniel Kim', 'Abdullah Shazly', 'Mohammed A. Al-masni', 'Dong-Hyun Kim', 'Kanghyun Ryu'],
     corresponding: ['Mohammed A. Al-masni', 'Dong-Hyun Kim', 'Kanghyun Ryu'],
@@ -93,12 +96,19 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2025, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
     title: 'Learning robust brain tumor segmentation under label corruption and data scarcity',
-    figure: 'assets/research/approach/label-robust-seg.webp',
     doi: '10.1016/j.engappai.2025.112322',
     authorList: ['Abdulkhalek Al-Fakih', 'Abbas Mohamed Rezk', 'Abdullah Shazly', 'Kanghyun Ryu', 'Mohammed A. Al-masni'],
     corresponding: ['Kanghyun Ryu', 'Mohammed A. Al-masni'],
     venue: 'Engineering Applications of Artificial Intelligence, vol. 162, pp. 112322, Dec. 2025',
     index: 'JCR Top 3.1%'
+  },
+  {
+    year: 2025, tags: ['conference', 'publication', 'international'], authorIds: ['ryu'],
+    title: 'Overcoming data scarcity: Brain tumor segmentation in pediatric and African populations',
+    doi: '10.1007/978-3-032-08009-7_2',
+    authorList: ['Abdulkhalek Al-Fakih', 'Abbas Mohamed Rezk', 'Abdullah Shazly', 'Kanghyun Ryu', 'Mohammed A. Al-masni'],
+    corresponding: ['Kanghyun Ryu', 'Mohammed A. Al-masni'],
+    venue: 'MICCAI Workshop on Data Engineering in Medical Imaging (DEMI), Lecture Notes in Computer Science, pp. 11–20, Oct. 2025'
   },
   {
     year: 2025, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
@@ -110,7 +120,6 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2025, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
     title: 'Meta-learning guidance for robust medical image synthesis: Addressing real-world misalignment and corruptions',
-    figure: 'assets/research/approach/clean-pair-synthesis.webp',
     doi: '10.1016/j.compmedimag.2025.102506',
     authorList: ['Jaehun Lee', 'Daniel Kim', 'Taehun Kim', 'Mohammed A. Al-masni', 'Yoseob Han', 'Dong-Hyun Kim', 'Kanghyun Ryu'],
     venue: 'Computerized Medical Imaging and Graphics, vol. 121, pp. 102506, Apr. 2025',
@@ -119,11 +128,10 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2025, month: 2, tags: ['conference', 'publication', 'international'], authorIds: ['ryu'],
     title: 'Improving pelvic MR–CT image alignment with self-supervised reference-augmented pseudo-CT generation framework',
-    figure: 'assets/research/approach/reference-framework.webp',
     doi: '10.1109/wacv61041.2025.00044',
     authorList: ['Daniel Kim', 'Mohammed A. Al-masni', 'Jaehun Lee', 'Dong-Hyun Kim', 'Kanghyun Ryu'],
     corresponding: ['Dong-Hyun Kim', 'Kanghyun Ryu'],
-    venue: 'in Proc. IEEE/CVF WACV, 2025 (Oral presentation)',
+    venue: 'in Proc. IEEE/CVF WACV, pp. 347–356, Feb. 2025 (Oral presentation)',
     index: '정보과학회 A급 학회'
   },
   {
@@ -137,7 +145,6 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2024, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
     title: 'MRI retrospective respiratory gating and cardiac sensing by CW Doppler radar: A feasibility study',
-    figure: 'assets/pubs/radar-sensing.webp',
     doi: '10.1109/TBME.2024.3440317',
     authorList: ['Wonje Lee', 'Kanghyun Ryu', 'Zhitao Li', 'Julio Oscanoa', 'Yuxin Wu', 'Fraser Robb', 'Shreyas Vasanawala', 'John Pauly', 'Greig Scott'],
     venue: 'IEEE Transactions on Biomedical Engineering, vol. 72, no. 1, pp. 112–122, Jan. 2025'
@@ -177,7 +184,7 @@ window.NVA_PUBLICATIONS = [
     title: 'Why is the winner the best?',
     doi: '10.1109/cvpr52729.2023.01911',
     authorList: ['Michel Eisenmann', 'Annika Reinke', 'Viktoria Weru', 'Maximilian D. Tizabi', 'Fabian Isensee', 'Tassilo J. Adler', 'Kanghyun Ryu', 'et al.'],
-    venue: 'in Proc. IEEE/CVF CVPR, 2023',
+    venue: 'in Proc. IEEE/CVF CVPR, pp. 19955–19966, Jun. 2023',
     index: '정보과학회 S급 학회'
   },
   {
@@ -198,7 +205,6 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2022, month: 4, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
     title: 'Improving high-frequency image features of deep-learning reconstruction via k-space refinement with a null-space kernel',
-    figure: 'assets/pubs/mri-noncartesian.webp',
     doi: '10.1002/mrm.29261',
     authorList: ['Kanghyun Ryu', 'Cagan Alkan', 'Shreyas S. Vasanawala'],
     venue: 'Magnetic Resonance in Medicine, vol. 88, no. 3, pp. 1263–1272, Sep. 2022'
@@ -213,7 +219,7 @@ window.NVA_PUBLICATIONS = [
   {
     year: 2021, tags: ['conference', 'publication', 'international'], authorIds: ['ryu'],
     title: 'Multi-task accelerated MR reconstruction schemes for jointly training multiple contrasts',
-    doi: '10.58530/2022/4053',
+    url: 'https://openreview.net/forum?id=S6sXIL3l_r7',
     authorList: ['Victoria Liu', 'Kanghyun Ryu', 'Cagan Alkan', 'John Pauly', 'Shreyas Vasanawala'],
     venue: 'NeurIPS Workshop on Deep Learning and Inverse Problems, 2021'
   },
@@ -222,7 +228,7 @@ window.NVA_PUBLICATIONS = [
     title: 'K-space refinement in deep-learning MR reconstruction via regularizing scan-specific SPIRiT-based self-consistency',
     doi: '10.1109/ICCVW54120.2021.00446',
     authorList: ['Kanghyun Ryu', 'Cagan Alkan', 'Chanyeol Choi', 'Ikbeom Jang', 'Shreyas Vasanawala'],
-    venue: 'ICCV Workshop on Learning for Computational Imaging, 2021'
+    venue: 'ICCV Workshop on Learning for Computational Imaging, pp. 3991–4000, Oct. 2021'
   },
   {
     year: 2021, tags: ['journal', 'publication', 'international'], authorIds: ['ryu'],
@@ -285,6 +291,6 @@ window.NVA_PUBLICATIONS = [
     title: 'Regulation of root patterns in mammalian teeth',
     doi: '10.1038/s41598-017-12745-1',
     authorList: ['Hyejin Seo', 'Jinsun Kim', 'Jae Joon Hwang', 'Ho-Gul Jeong', 'Sang-Sun Han', 'Wonse Park', 'Kanghyun Ryu', 'Hong Seomun', 'Jae-Young Kim', 'Eui-Sic Cho', 'Joo-Cheol Park', 'Kyung-Seok Hu', 'Hee-Jin Kim', 'Dong-Hyun Kim', 'Sung-Won Cho'],
-    venue: 'Scientific Reports, vol. 7, no. 1, Oct. 2017'
+    venue: 'Scientific Reports, vol. 7, no. 1, pp. 12714, Oct. 2017'
   }
 ];

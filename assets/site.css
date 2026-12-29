@@ -214,9 +214,6 @@ img{max-width:100%}
 .pub-authors strong{color:var(--ink-strong)}
 .pub-venue{margin-top:2px;color:var(--ink-subtle);font-size:.95rem;line-height:var(--lh-snug)}
 .pub-meta{margin-top:6px;color:var(--ink-muted);font-size:var(--fs-sm);line-height:var(--lh-snug)}
-.pub-fig{display:block;margin:0 0 14px;max-width:420px}
-.pub-fig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;border-radius:3px;padding:6px;box-sizing:border-box}
-a.pub-fig:hover img{outline:1px solid var(--ink-muted)}
 .approach-text>.text-body{margin:0 0 var(--sp-4);color:var(--ink-muted);line-height:1.8;max-width:72ch}
 .approach-text .approach-pubs{margin-bottom:var(--sp-5)}
 .pub-doi{color:var(--link);font-size:.85rem;font-weight:var(--fw-medium)}
@@ -427,12 +424,6 @@ a.pub-fig:hover img{outline:1px solid var(--ink-muted)}
   :root{--w-main:1200px}
 }
 @media (min-width:1025px){
-  /* Publications: representative figure on the left of the entry. */
-  .pub-item:has(> .pub-fig){display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:28px;align-items:start}
-  .pub-item:has(> .pub-fig)>*{grid-column:2}
-  .pub-item>.pub-fig{grid-column:1;grid-row:1/span 8;margin:4px 0 0;max-width:none}
-  .pub-item>.pub-fig img{aspect-ratio:4/3}
-
   /* Members: tall photo cards, four across; the director column holds
      still while the CV scrolls past. */
   .member-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
